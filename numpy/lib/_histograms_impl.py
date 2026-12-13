@@ -873,8 +873,12 @@ def histogram(a, bins=10, range=None, density=None, weights=None):
                          & (indices != n_equal_bins - 1))
             indices[increment] += 1
 
-            # We now compute the histogram using bincount
-            if ntype.kind == 'c':
+            # Weighted bincount accumulates in float64. With at most
+            # 2**16 entries per block, <= 32-bit integers fit exactly,
+            # but a single 64-bit weight can already lose precision.
+            if tmp_w is not None and ntype.kind in 'iu' and ntype.itemsize > 4:
+                np.add.at(n, indices, tmp_w)
+            elif ntype.kind == 'c':
                 n.real += np.bincount(indices, weights=tmp_w.real,
                                       minlength=n_equal_bins)
                 n.imag += np.bincount(indices, weights=tmp_w.imag,

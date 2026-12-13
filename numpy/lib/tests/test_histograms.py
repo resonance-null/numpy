@@ -187,6 +187,13 @@ class TestHistogram:
             weights=[2, 1, 1, 1, 1, 1, 1, 1, 1], density=True)
         assert_almost_equal(a, [.2, .1, .1, .075])
 
+    @pytest.mark.parametrize("dtype", [np.int64, np.uint64])
+    def test_exact_large_integer_weights(self, dtype):
+        weights = np.array([2**53, 1, 7], dtype=dtype)
+        hist, _ = histogram([0, 0, 2], bins=2, range=(0, 2), weights=weights)
+        assert hist.dtype == weights.dtype
+        assert_array_equal(hist, np.array([2**53 + 1, 7], dtype=dtype))
+
     def test_exotic_weights(self):
 
         # Test the use of weights that are not integer or floats, but e.g.
