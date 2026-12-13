@@ -1,0 +1,8 @@
+base 6f2fae69dd88e47ca3488dbf5ef19d8379820b73
+binary dependencies numpy 2.5.5
+2**53 + 1 - 2**53: [0]
+NumPy representable sums: 457 discrepancies / 638
+patch 91617fa6e33901118d987df768b414a85f196782
+binary dependencies numpy 2.5.5
+2**53 + 1 - 2**53: [1]
+NumPy representable sums: 0 discrepancies / 638
